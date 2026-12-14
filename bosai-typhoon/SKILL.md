@@ -28,7 +28,7 @@ curl -sm 30 -w '\nHTTP %{http_code}\n' https://www.jma.go.jp/bosai/typhoon/data/
 
 ## 発生時の詳細データについて
 
-発生中一覧は `targetTc.json` に返るが、2026-12-14の実測時は空で詳細を取得できなかった。台風が一覧に載る時点で、対象番号の `specifications.json` と `forecast.json` の実際の応答を確認してから各フィールドを読む。番号をURLへ入れる方法やフィールド名を推測しない。発生時は、人間向けの確認として気象庁の防災情報ページ(https://www.jma.go.jp/bosai/map.html)を併せて案内する。
+発生中一覧は `targetTc.json` に返るが、2026-12-14の実測時は空で詳細を取得できなかった。台風が一覧に載る時点で、対象番号の `specifications.json` と `forecast.json` の実際の応答を確認してから各フィールドを読む。番号をURLへ入れる方法やフィールド名を推測しない。発生時は、人間向けの確認として気象庁の防災情報ページ(<https://www.jma.go.jp/bosai/map.html>)を併せて案内する。
 
 ## エラー・失敗時の対応
 

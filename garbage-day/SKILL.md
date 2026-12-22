@@ -16,7 +16,7 @@ metadata:
 
 > **データの性質**: 5374のデータはシビックテックのボランティアが自治体の公表情報をもとにCSV化したもので、自治体公式の配信ではない。収集日も分別ルールも変わることがあるため、引っ越し直後や祝日・年末年始の確認など確実性が必要な場面では、自治体の公式案内もあわせて確認するよう案内する。
 
-**実測日: 2026-09-19。本文のコマンド・構造は実測で確認したものを収録(個所ごとの日付は各所の記載を参照)。**
+**実測日: 2026-12-22。本文のコマンド・構造は実測で確認したものを収録(個所ごとの日付は各所の記載を参照)。**
 
 ## 5374形式のデータ構造
 
@@ -43,13 +43,13 @@ metadata:
 
 ### 品目別の書式(target.csv)
 
-列は `分別区分,品目名,注意点,ふりがな頭文字` の4列が基本だが、1列目のヘッダ名とカテゴリ表記は自治体で違う。引く前に必ず1行目を読む(2026-09-19実測):
+列は `分別区分,品目名,注意点,ふりがな頭文字` の4列が基本だが、1列目のヘッダ名とカテゴリ表記は自治体で違う。引く前に必ず1行目を読む(2026-12-22実測):
 
 - 金沢市・大分市(後述の理由で実質金沢データ): `type,name,notice,furigana`
 - 美唄市・松前町・笠間市・上砂川町: `label,name,notice,furigana`
 - 笠間市は分別区分が「資源・有害」のように複合名で、notice列に `資源／` `有害／` の内訳が入る
 
-実例(金沢市の `target.csv` から乾電池・スプレー缶を引いた結果、2026-09-19実測):
+実例(金沢市の `target.csv` から乾電池・スプレー缶を引いた結果、2026-12-22実測):
 
 ```csv
 資源,カセットボンベ(スプレー),使い切って火気のない屋外で穴をあける,か
@@ -57,7 +57,7 @@ metadata:
 資源,乾電池(水銀),,か
 ```
 
-## 公開データがある自治体(2026-09-19実測で到達確認)
+## 公開データがある自治体(2026-12-22実測で到達確認)
 
 GitHub上の raw CSV を直接読める。ブランチ名は自治体で異なる。
 
@@ -102,9 +102,9 @@ curl -s https://raw.githubusercontent.com/codeforkanazawa-org/5374/kanazawa/data
 
 ### 注意: 大分市版は金沢市データのコピー状態
 
-`codeforoita/5374` は全ブランチ(gh-pages/master/dev/fix-center/fix-setting/kanazawa)が金沢市のデータ(浅野川・東部管理センター等)のままで、大分市の実データに差し替わっていない(2026-09-19実測)。**大分市の質問にはこのリポジトリを使わず**、大分市公式の収集日案内を案内する。過去の版では到達確認済みとして載せていたが、内容の実測でテンプレート状態と判明した。
+`codeforoita/5374` は全ブランチ(gh-pages/master/dev/fix-center/fix-setting/kanazawa)が金沢市のデータ(浅野川・東部管理センター等)のままで、大分市の実データに差し替わっていない(2026-09-19実測)。**大分市の質問にはこのリポジトリを使わず**、大分市公式の収集日案内を案内する。過去の版では到達確認済みとして載せていたが、内容の実測でテンプレート状態と判明した。2026-12-22再確認: 現在のGitHubブランチ一覧にある6ブランチのうち、gh-pages/dev/fix-center/fix-setting/kanazawaの `area_days.csv` は金沢市の地区・センター記録を返し、masterには `area_days.csv` がなく、`target.csv` は4件のみ。大分市の収集日データは確認できないため、このリポジトリは大分市向けに使わない。
 
-## 対応自治体マトリクス(2026-09-19実測)
+## 対応自治体マトリクス(2026-12-22実測)
 
 収集日・品目別のデータ有無と、代表品目の区分の違い。品目数はヘッダ行を除く実測値。
 
@@ -117,13 +117,13 @@ curl -s https://raw.githubusercontent.com/codeforkanazawa-org/5374/kanazawa/data
 | 上砂川町 | ○ | target.csv | 65 | 危険ごみ | 危険ごみ。使い切って穴を開ける |
 | 大分市 | ×(金沢データのコピー) | ×(同上) | - | - | - |
 | 多摩市 | - | 公式品目別索引CSV(下記) | 1,641 | 有害性ごみ | 有害性ごみ。中身は使い切って |
-| 横浜市 | - | 公式出し方一覧表CSV(下記) | 3,513 | 電池類(テープ等で絶縁) | スプレー缶。使い切り、**穴はあけない** |
+| 横浜市 | - | 公式出し方一覧表CSV(下記) | 3,413 | 電池類(テープ等で絶縁) | スプレー缶。使い切り、**穴はあけない** |
 
 同じ品目でも自治体で区分がまったく違う(乾電池が資源・有害・危険ごみ・電池類のいずれにもなる)。**別自治体の区分を類推で答えない**。
 
 ## 自治体公式の品目別オープンデータ
 
-5374未展開の自治体でも、公式に品目別データを公開しているところがある。2026-09-19にダウンロードと内容を実測確認。
+5374未展開の自治体でも、公式に品目別データを公開しているところがある。2026-12-22にダウンロードと内容を実測確認。
 
 ### 多摩市(東京都): ごみ・資源品目別索引CSV
 
@@ -138,7 +138,7 @@ curl -s https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/012
 
 ### 横浜市: ごみと資源物の出し方一覧表CSV
 
-横浜市オープンデータポータル公開(令和8年2月更新版を2026-09-19に実測)。**文字コードがCP932(Shift_JIS系)なのでiconvで変換してから引く**。
+横浜市オープンデータポータル公開(令和8年2月更新版を2026-12-22にダウンロード・内容確認)。**文字コードがCP932(Shift_JIS系)なのでiconvで変換してから引く**。
 
 ```bash
 curl -s https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/gomi-recycle/gomi/dashikata.files/0141_20260209.csv \
@@ -168,7 +168,7 @@ curl -s https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/gomi-recycle/gomi/
 
 ## 注意
 
-- CSVの文字コードは自治体版により異なる。金沢市・美唄市・多摩市はUTF-8(2026-09-19実測)だが、横浜市はCP932。文字化けしたら `iconv -f CP932 -t UTF-8 -c` で変換する。
+- CSVの文字コードは自治体版により異なる。金沢市・美唄市・多摩市はUTF-8(2026-12-22実測)だが、横浜市はCP932。文字化けしたら `iconv -f CP932 -t UTF-8 -c` で変換する。
 - ヘッダ行(カテゴリ名・列名)は自治体で違う。答える前に必ず1行目を読んで列の意味を確認する。
 - 品目の表記ゆれが大きい(「乾電池」「アルカリ乾電池」「電池」など)。1件もヒットしないときは品目名の一部(「電池」「スプレー」)で引き直し、候補を並べて選んでもらう。
 - 充電式電池・モバイルバッテリーは発火事故のため分別が厳格化されており、自治体ごとに指定回収・店頭回収・別袋指定が入り乱れる。乾電池と同じ区分とは限らないので、必ずその自治体のデータで確認する。
@@ -187,9 +187,9 @@ curl -s https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/gomi-recycle/gomi/
 
 ## English summary
 
-Looks up municipal garbage collection days and item-level sorting rules from open datasets, no API key needed. Two source families, both verified live 2026-09-19:
+Looks up municipal garbage collection days and item-level sorting rules from open datasets, no API key needed. Two source families, both verified live 2026-12-22:
 
 - **5374.jp-format CSVs** (volunteer-maintained, Code for Kanazawa model): `area_days.csv` maps each district to weekly/nth-weekday collection days; `target.csv` answers "which category is this item?" with per-item notices. Verified municipalities: Kanazawa, Bibai (4-item stub), Matsumae, Kasama, Kamisunagawa. The Oita repo still carries Kanazawa's data on every branch, so never answer Oita questions from it.
-- **Official municipal open data**: Tama City (item index CSV, UTF-8, CC BY 4.0, 1,641 items) and Yokohama City (disposal list CSV, CP932, 3,513 items, updated Feb 2026-Reiwa 8).
+- **Official municipal open data**: Tama City (item index CSV, UTF-8, CC BY 4.0, 1,641 items) and Yokohama City (disposal list CSV, CP932, 3,413 items, updated Feb 2026-Reiwa 8).
 
 Sorting rules differ sharply by city even for the same item: dry-cell batteries are 資源 in Kanazawa, 有害 in Kasama, 危険ごみ in Kamisunagawa, 有害性ごみ in Tama and 電池類 in Yokohama; spray cans must be punctured in some cities and must NOT be punctured in Yokohama. Always answer from that city's own current data, never by analogy, and redirect to official city guidance when no dataset exists or certainty matters (moving, holidays, rechargeable batteries).

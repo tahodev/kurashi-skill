@@ -11,19 +11,19 @@ metadata:
 
 日本郵便が公開する郵便番号データ(UTF-8版 KEN_ALL)をダウンロードして、郵便番号⇄住所をローカル検索するスキル。APIキー不要。約12万件の全データを手元に持つので、件数制限なく繰り返し検索できる。
 
-**実測日: 2026-09-12。本文のコマンド・構造は実測で確認したものを収録(個所ごとの日付は各所の記載を参照)。**
+**実測日: 2026-12-22。本文のコマンド・構造は実測で確認したものを収録(個所ごとの日付は各所の記載を参照)。**
 
 ## 基本の流れ
 
 ### 1. データをダウンロードする
 
-ダウンロードページはここ(2026-09-11にページ構造を確認):
+ダウンロードページはここ(2026-12-22にページ構造を確認):
 
 ```bash
 curl -sm 30 -L -o utf-zip.html https://www.post.japanpost.jp/zipcode/dl/utf-zip.html
 ```
 
-ページ内の「全国一括」のリンク(2026-09-11時点で `utf/zip/utf_ken_all.zip`)を取り出してダウンロードする。
+ページ内の「全国一括」のリンク(2026-12-22時点で `utf/zip/utf_ken_all.zip`)を取り出してダウンロードする。
 
 ```bash
 href=$(grep -oE 'utf/zip/utf_ken_all\.zip' utf-zip.html | head -1)
@@ -33,7 +33,7 @@ unzip -o utf_ken_all.zip   # KEN_ALL.CSV (UTF-8) が出てくる
 
 **直リンクを推測で書かない。** 必ずページを経由して、そのとき記載されているリンクを使う。
 
-**データセンター系IPからはzipをダウンロードできない(重要)。** 2026-09-11と2026-09-12の実測では、データセンター系IPからのアクセスではzipが(ページから取り出した正規リンク・ブラウザ相当のUser-Agentでも)すべて404を返した。ダウンロードページ自体は200で見えるので「ページは開けるのにzipだけ404」なら、このIP制限にかかっている可能性が高い。クラウド上のエージェント実行環境はだいたいデータセンターIPなので、この環境ではダウンロード自体が成立しないことに注意。その場合の代替:
+**データセンター系IPからはzipをダウンロードできない(重要)。** 2026-09-11と2026-09-12の実測に加え、2026-12-22にもページから取り出した正規リンクへのアクセスが404になった。以前はブラウザ相当のUser-Agentでも404を確認した。ダウンロードページ自体は200で見えるので「ページは開けるのにzipだけ404」なら、このIP制限にかかっている可能性が高い。クラウド上のエージェント実行環境はだいたいデータセンターIPなので、この環境ではダウンロード自体が成立しないことに注意。その場合の代替:
 
 1. ユーザーに自分のPC(住宅回線)で `utf_ken_all.zip` をダウンロードしてもらい、ファイルを渡してもらう。
 2. ユーザー側のマシンでこのスキルの手順を実行してもらう。
@@ -77,4 +77,4 @@ grep '丸の内' KEN_ALL.CSV
 
 ## English summary
 
-Look up Japanese postal codes and addresses both ways using Japan Post's official KEN_ALL dataset (UTF-8 edition). No API key or login: download the national zip from the official download page and search locally. Never guess the zip's direct URL - datacenter IPs were served 404s for direct zip links on 2026-09-11 while the page itself returned 200; always extract the current link from the page. Data is updated monthly; tell the user which month's dataset you searched. Address spellings are Japan Post's postal notation, which can differ from residential addressing.
+Look up Japanese postal codes and addresses both ways using Japan Post's official KEN_ALL dataset (UTF-8 edition). No API key or login: download the national zip from the official download page and search locally. Never guess the zip's direct URL - the official page loaded but the current linked archive returned 404 from this environment on 2026-12-22; always extract the current link from the page. Data is updated monthly; tell the user which month's dataset you searched. Address spellings are Japan Post's postal notation, which can differ from residential addressing.

@@ -11,7 +11,7 @@ metadata:
 
 国土地理院の「避難所等データダウンロードサイト」が公開する、市町村長指定の指定緊急避難場所・指定避難所データをダウンロードして検索するスキル。APIキー・ログイン不要。国土数値情報の避難施設データ(P20)は2012年度版で古いため使わない(後述)。
 
-**実測日: 2026-09-19。以下のURL・構造・行数はすべて当日の実測で確認。**
+**実測日: 2026-12-22。以下のURL・構造・行数はすべて当日の実測で確認。**
 
 ## ダウンロード元
 
@@ -74,7 +74,7 @@ grep '千代田区' mergeFromCity_2.csv | head -5
 awk -F, '$10==1' mergeFromCity_2.csv | head -5
 ```
 
-**注意: 改行を含む引用符付きレコードがある**(mergeFromCity_2.csv で2026-09-19実測147件)。`grep` や `awk` の行単位処理ではそのレコードの列がずれる。厳密な抽出には Python の `csv` モジュールを使う。
+**注意: 改行を含む引用符付きレコードがある**(mergeFromCity_2.csv で2026-12-22実測110件)。`grep` や `awk` の行単位処理ではそのレコードの列がずれる。厳密な抽出には Python の `csv` モジュールを使う。
 
 ```bash
 python3 - <<'EOF'
@@ -116,4 +116,4 @@ curl -s https://hinanmap.gsi.go.jp/hinanjocp/defaultFtpData/publicHistoryCSV/pub
 
 ## English summary
 
-Downloads and searches Japan's official designated emergency evacuation site and shelter lists published by the Geospatial Information Authority of Japan (GSI). Two nationwide CSVs (UTF-8 with BOM): mergeFromCity_1.csv (designated shelters, ~11.7MB) and mergeFromCity_2.csv (designated emergency evacuation sites with per-hazard flags for flood, landslide, storm surge, earthquake, tsunami, fire, inland flooding, volcanic activity, ~17.0MB). GeoJSON versions exist under geoJSON/. Per-municipality update dates are in publicHistoryCSV/publicHistoryListData.csv. No API key or login. Verified live on 2026-09-19. Do NOT use the older Kokudo Suchi Joho P20 dataset (2012 edition, confirmed stale); The included `lookup.py` filters by hazard and sorts sites from the user's coordinates with the Haversine formula, returning the nearest three by default and each municipality's data update date. Its distance is straight-line distance, not walking or road distance. Always state which hazard a site is designated for and the municipality's data update date.
+Downloads and searches Japan's official designated emergency evacuation site and shelter lists published by the Geospatial Information Authority of Japan (GSI). Two nationwide CSVs (UTF-8 with BOM): mergeFromCity_1.csv (designated shelters, ~11.7MB) and mergeFromCity_2.csv (designated emergency evacuation sites with per-hazard flags for flood, landslide, storm surge, earthquake, tsunami, fire, inland flooding, volcanic activity, ~17.0MB). GeoJSON versions exist under geoJSON/. Per-municipality update dates are in publicHistoryCSV/publicHistoryListData.csv. No API key or login. Verified live on 2026-12-22. Do NOT use the older Kokudo Suchi Joho P20 dataset (2012 edition, confirmed stale); The included `lookup.py` filters by hazard and sorts sites from the user's coordinates with the Haversine formula, returning the nearest three by default and each municipality's data update date. Its distance is straight-line distance, not walking or road distance. Always state which hazard a site is designated for and the municipality's data update date.

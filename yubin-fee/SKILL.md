@@ -5,7 +5,7 @@ license: MIT
 metadata:
   category: postal
   locale: ja-JP
-  data_as_of: 2026-10-13
+  data_as_of: 2026-12-22
   valid_through: 2027-10-13
   source_version: "Japan Post postage 2024-10-01; Yu-Pack 2026-10-01"
 ---
@@ -14,10 +14,10 @@ metadata:
 
 日本郵便の基本的な郵便料金とオプション加算料金、ゆうパック運賃を重量・サイズ・差出地から調べるスキル。料金表を内蔵するので計算だけで答えられる。
 
-**基準日: 郵便料金は2024-10-01の改定料金、オプション加算料金は2026-09-19確認、ゆうパック運賃は2026-10-01改定を2026-10-13に公式ページで確認。**
+**基準日: 郵便料金は2024-10-01の改定料金、オプション加算料金は2026-12-22確認、ゆうパック運賃は2026-10-01改定を2026-12-22に公式ページで確認。**
 根拠URL: 手紙(第一種) https://www.post.japanpost.jp/send/domestic/charge/list/one_two.html ／ はがき https://www.post.japanpost.jp/service/send/domestic/mail/postcard/ ／ オプション加算料金一覧 https://www.post.japanpost.jp/send/domestic/charge/list/option.html ／ ゆうパック https://www.post.japanpost.jp/send/domestic/charge/list/parcel.html
 
-**実測日: 2026-09-19。本文のコマンド・構造は実測で確認したものを収録(個所ごとの日付は各所の記載を参照)。**
+**実測日: 2026-12-22。本文のコマンド・構造は実測で確認したものを収録(個所ごとの日付は各所の記載を参照)。**
 
 ## 料金表
 
@@ -52,7 +52,7 @@ metadata:
 
 ## オプション加算料金(速達・書留・特定記録)
 
-基本料金・基本運賃に加算する料金。**2026-09-19に公式「オプションサービスの加算料金一覧」( https://www.post.japanpost.jp/send/domestic/charge/list/option.html )と各サービスページで確認。**
+基本料金・基本運賃に加算する料金。**2026-12-22に公式「オプションサービスの加算料金一覧」( https://www.post.japanpost.jp/send/domestic/charge/list/option.html )と速達・書留・特定記録の公式ページで確認。**
 
 ### 速達
 
@@ -90,7 +90,7 @@ metadata:
 - **書留と特定記録は併用できない**。特定記録と併用できるのは速達と配達日指定だけ。
 - 計算は「基本料金 + 各オプション加算料金」の単純な合計。
 
-組み合わせの計算例(2026-09-19時点):
+組み合わせの計算例(2026-12-22時点):
 
 | 内容 | 計算 | 合計 |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ metadata:
 
 ## ゆうパック
 
-**2026-10-13に公式ページ( https://www.post.japanpost.jp/send/domestic/charge/list/parcel.html と基本運賃表(東京) https://www.post.japanpost.jp/service/domestic/charge/list/yu-pack/13.html )で確認。**
+**2026-12-22に公式ページ( https://www.post.japanpost.jp/send/domestic/charge/list/parcel.html と基本運賃表(東京) https://www.post.japanpost.jp/service/domestic/charge/list/yu-pack/13.html )で確認。**
 
 ### サイズと重さ
 
@@ -143,9 +143,9 @@ metadata:
 ## 注意
 
 - 料金は改定される。直近では2024-10-01に手紙・はがきが改定(定形郵便は50g以内110円の一律に統一)、2025-11-01にゆうメール運賃が改定されている。**2026-10-01のゆうパック改定を反映済み**(日本郵便のお知らせ: https://www.post.japanpost.jp/newsrelease/pressrelease/26283434137.html )。今後の改定日が判明したら `effective_until` に旧表の効力終了日を記録し、適用日以降は旧表を使わない。
-- 表の料金を答えるときは「郵便料金は2024-10-01改定、ゆうパックは2026-10-01改定・2026-10-13確認」と基準日を必ず添える。改定の可能性がある話題(来年の予定など)では、公式ページの確認を促す。
+- 表の料金を答えるときは「郵便料金は2024-10-01改定、ゆうパックは2026-10-01改定・2026-12-22確認」と基準日を必ず添える。改定の可能性がある話題(来年の予定など)では、公式ページの確認を促す。
 - 切手の組み合わせ(何円切手を何枚)を聞かれたら、不足のない組み合わせを計算してよい。オプション加算分も同じ方針で合計に含めてよい。料金そのものを勝手に安く見せる組み方(過不足のある貼り方)は提案しない。
 
 ## English summary
 
-Looks up Japan Post's domestic postage (letters, postcards, mini-letters, Letter Pack, Smart Letter), option surcharges (express, general/cash/simplified registered mail, delivery-record "tokutei-kiroku"), and Yu-Pack parcel fares from weight, size, and origin using built-in fee tables. No network access needed. Base postage is the 2024-10-01 revision (standard letters are a flat 110 yen up to 50g); option surcharges were checked on 2026-09-19; all 49 Tokyo-origin Yu-Pack fares were checked on 2026-10-13 against the 2026-10-01 revision - always state that basis date when answering. Combination rules are built in: express can stack with registered mail or tokutei-kiroku, but registered mail and tokutei-kiroku cannot be combined. The built-in Yu-Pack table covers parcels sent from Tokyo only (60-170 size, by destination region); for other origins, point users to the official fare calculator instead of guessing. The 2026-10-01 Yu-Pack revision is included, with a 620 yen heavy-parcel surcharge. Known future changes must set effective_until (exclusive) in metadata. Out of scope: Yu-Mail fares, international mail, and other options - point users to the official fee page. If weight, size, or origin is unknown, ask instead of guessing - the fee can nearly double across categories.
+Looks up Japan Post's domestic postage (letters, postcards, mini-letters, Letter Pack, Smart Letter), option surcharges (express, general/cash/simplified registered mail, delivery-record "tokutei-kiroku"), and Yu-Pack parcel fares from weight, size, and origin using built-in fee tables. No network access needed. Base postage is the 2024-10-01 revision (standard letters are a flat 110 yen up to 50g); option surcharges were checked on 2026-12-22; all 49 Tokyo-origin Yu-Pack fares were checked on 2026-12-22 against the 2026-10-01 revision - always state that basis date when answering. Combination rules are built in: express can stack with registered mail or tokutei-kiroku, but registered mail and tokutei-kiroku cannot be combined. The built-in Yu-Pack table covers parcels sent from Tokyo only (60-170 size, by destination region); for other origins, point users to the official fare calculator instead of guessing. The 2026-10-01 Yu-Pack revision is included, with a 620 yen heavy-parcel surcharge. Known future changes must set effective_until (exclusive) in metadata. Out of scope: Yu-Mail fares, international mail, and other options - point users to the official fee page. If weight, size, or origin is unknown, ask instead of guessing - the fee can nearly double across categories.
